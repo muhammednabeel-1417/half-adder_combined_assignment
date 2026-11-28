@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Half Adder Simulator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Half Adder Simulator</h1>
+  <p>Digital Fundamentals · Data Structures · Software Engineering</p>
+</header>
+<nav>
+  <a href="#simulator">Simulator</a>
+  <a href="#circuit">Logic Circuit</a>
+  <a href="#truth-table">Truth Table</a>
+  
+  
+</nav>
+
+<main class="container">
+<section class="card" id="simulator">
+  <h2>1. Half Adder Operation</h2>
+  <p>Select the binary inputs. The circuit and outputs update immediately.</p>
+  <div class="input-area">
+    <div class="input-box"><label for="inputA">Input A</label>
+      <select id="inputA" aria-label="Input A"><option value="0">0 (LOW)</option><option value="1">1 (HIGH)</option></select>
+    </div>
+    <div class="input-box"><label for="inputB">Input B</label>
+      <select id="inputB" aria-label="Input B"><option value="0">0 (LOW)</option><option value="1">1 (HIGH)</option></select>
+    </div>
+  </div>
+  <div class="outputs">
+    <div class="output-box"><h3>SUM</h3><div class="output-value" id="sum">0</div></div>
+    <div class="output-box"><h3>CARRY</h3><div class="output-value" id="carry">0</div></div>
+  </div>
+  <div class="buttons">
+    <button id="saveBtn">Calculate and Save to History</button>
+    <button class="secondary" id="resetBtn">Reset Inputs</button>
+  </div>
+  <p class="status" id="mainMessage" aria-live="polite">Ready. Choose A and B.</p>
+</section>
+
+<section class="card" id="circuit">
+  <h2>2. Live Logic Gate Circuit</h2>
+  <p>Green lines indicate HIGH (1). Grey lines indicate LOW (0). Follow each input to the gates.</p>
+  <div class="circuit-wrap">
+  <svg viewBox="0 0 760 350" role="img" aria-label="Interactive Half Adder circuit showing input wires connected to XOR Sum and AND Carry gates">
+    <text x="24" y="83" class="svg-label">A</text>
+    <text x="24" y="223" class="svg-label">B</text>
+    <circle id="inputLightA" cx="68" cy="78" r="19" class="signal-light"/>
+    <circle id="inputLightB" cx="68" cy="218" r="19" class="signal-light"/>
+    <text id="svgA" x="68" y="84" text-anchor="middle" font-size="17" font-weight="bold">0</text>
+    <text id="svgB" x="68" y="224" text-anchor="middle" font-size="17" font-weight="bold">0</text>
+
+    <!-- Input signals branch to both gates -->
+    <path id="wireAtoXor" d="M87 78 H180 V115 H260" class="wire"/>
+    <path id="wireBtoXor" d="M87 218 H215 V145 H260" class="wire"/>
+    <path id="wireAtoAnd" d="M180 78 V265 H260" class="wire"/>
+    <path id="wireBtoAnd" d="M215 218 V295 H260" class="wire"/>
+
+    <!-- XOR gate and output -->
+    <rect id="xorGate" x="260" y="85" width="145" height="100" rx="14" class="gate-box"/>
+    <text x="332" y="126" text-anchor="middle" class="gate-title">XOR</text>
+    <text x="332" y="153" text-anchor="middle" class="gate-sub">SUM = A ⊕ B</text>
+    <path id="wireSum" d="M405 135 H540" class="wire"/>
+    <circle id="sumLight" cx="563" cy="135" r="22" class="signal-light"/>
+    <text x="605" y="129" class="svg-label">SUM</text>
+    <text id="svgSum" x="605" y="160" class="svg-output">0</text>
+
+    <!-- AND gate and output -->
+    <rect id="andGate" x="260" y="225" width="145" height="100" rx="14" class="gate-box"/>
+    <text x="332" y="266" text-anchor="middle" class="gate-title">AND</text>
+    <text x="332" y="293" text-anchor="middle" class="gate-sub">CARRY = A · B</text>
+    <path id="wireCarry" d="M405 275 H540" class="wire"/>
+    <circle id="carryLight" cx="563" cy="275" r="22" class="signal-light"/>
+    <text x="605" y="269" class="svg-label">CARRY</text>
+    <text id="svgCarry" x="605" y="300" class="svg-output">0</text>
+  </svg>
+  </div>
+  <div class="legend"><span class="high-text">● HIGH (1)</span><span class="low-text">● LOW (0)</span></div>
+  <div class="explanation" id="gateExplanation" aria-live="polite">Choose inputs to see how the gates work.</div>
+</section>
+
+<section class="card" id="truth-table">
+  <h2>3. Truth Table</h2>
+  <p>The current input combination is highlighted.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>A</th><th>B</th><th>Sum (XOR)</th><th>Carry (AND)</th></tr></thead>
+    <tbody id="truthTableBody"></tbody>
+  </table></div>
+</section>
+
+
+
+
+</main>
+<footer><p>Half Adder Simulator | C and Web Development Combined Project</p></footer>
+
+<script src="java.js"></script>
+</body>
+</html>

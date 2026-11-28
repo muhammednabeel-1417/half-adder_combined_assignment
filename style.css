@@ -1,0 +1,433 @@
+:root {
+    --navy: #14213d;
+    --blue: #2563eb;
+    --blue-dark: #1e40af;
+    --blue-light: #dbeafe;
+
+    --green: #16a34a;
+    --green-dark: #15803d;
+    --green-light: #dcfce7;
+
+    --gray: #94a3b8;
+    --gray-dark: #475569;
+
+    --ink: #1e293b;
+    --paper: #f1f5f9;
+    --white: #ffffff;
+
+    --border: #cbd5e1;
+    --border-light: #e2e8f0;
+
+    --radius: 12px;
+    --radius-large: 14px;
+
+    --shadow: 0 5px 18px rgba(15, 23, 42, 0.07);
+}
+
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--paper);
+    color: var(--ink);
+    line-height: 1.5;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+p {
+    margin: 8px 0;
+}
+
+
+/* 
+   3. Header
+ */
+
+header {
+    background-color: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: 28px 16px;
+}
+
+header h1 {
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+    margin-bottom: 6px;
+}
+
+
+/* 
+   4. Navigation
+ */
+
+nav {
+    background-color: var(--blue-dark);
+    padding: 13px;
+    text-align: center;
+
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+nav a {
+    color: var(--white);
+    text-decoration: none;
+    margin: 0 12px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+
+/* 
+   5. Main Container
+ */
+
+.container {
+    max-width: 1100px;
+    margin: 28px auto;
+    padding: 0 18px;
+}
+
+
+/* 
+   6. Cards and Headings
+ */
+
+.card {
+    background-color: var(--white);
+    padding: 24px;
+    margin-bottom: 24px;
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow);
+}
+
+h2 {
+    color: var(--blue-dark);
+    margin-bottom: 14px;
+}
+
+
+/* 
+   7. Input and Output Sections
+ */
+
+.input-area,
+.outputs,
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+
+/* Input Boxes */
+
+.input-box,
+.output-box {
+    border: 2px solid var(--blue);
+    border-radius: var(--radius);
+    text-align: center;
+    padding: 16px;
+    min-width: 130px;
+    background-color: #eff6ff;
+}
+
+.input-box label {
+    display: block;
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+
+/* Input Select */
+
+select {
+    font-size: 1.3rem;
+    padding: 8px 14px;
+    border: 2px solid #93c5fd;
+    border-radius: 8px;
+    background-color: var(--white);
+}
+
+
+/* Output Boxes */
+
+.output-box h3 {
+    font-size: 1rem;
+    margin-bottom: 8px;
+}
+
+.output-value {
+    font-size: 2.6rem;
+    font-weight: bold;
+    color: #1d4ed8;
+}
+
+
+/* 
+   8. Buttons
+ */
+
+button {
+    background-color: var(--blue);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    padding: 11px 16px;
+    margin: 3px;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+button:hover {
+    filter: brightness(0.9);
+}
+
+button.secondary {
+    background-color: var(--gray-dark);
+}
+
+button.danger {
+    background-color: #dc2626;
+}
+
+
+/* 
+   9. Circuit Diagram
+ */
+
+.circuit-wrap {
+    overflow-x: auto;
+    margin-top: 18px;
+    border-radius: var(--radius);
+    background-color: #f8fafc;
+    border: 1px solid var(--border-light);
+}
+
+svg {
+    display: block;
+    width: 100%;
+    min-width: 620px;
+    height: auto;
+}
+
+
+/* Circuit Wires */
+
+.wire {
+    fill: none;
+    stroke: var(--gray);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke 0.25s;
+}
+
+.wire.high {
+    stroke: var(--green);
+}
+
+
+/* Signal Lights */
+
+.signal-light {
+    stroke: #64748b;
+    stroke-width: 3;
+    fill: #e2e8f0;
+    transition: fill 0.25s;
+}
+
+.signal-light.high {
+    fill: #22c55e;
+    stroke: var(--green-dark);
+}
+
+
+/* Logic Gate Boxes */
+
+.gate-box {
+    fill: var(--blue-light);
+    stroke: var(--blue);
+    stroke-width: 3;
+    transition: fill 0.25s, stroke 0.25s;
+}
+
+.gate-box.active {
+    fill: var(--green-light);
+    stroke: var(--green);
+}
+
+
+/* Circuit Text */
+
+.svg-label {
+    font-size: 22px;
+    font-weight: bold;
+    fill: var(--ink);
+}
+
+.gate-title {
+    font-size: 24px;
+    font-weight: bold;
+    fill: var(--blue-dark);
+}
+
+.gate-sub {
+    font-size: 15px;
+    fill: #334155;
+}
+
+.svg-output {
+    font-size: 25px;
+    font-weight: bold;
+    fill: var(--blue-dark);
+}
+
+
+/* 
+   10. Legend
+ */
+
+.legend {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    flex-wrap: wrap;
+    margin: 14px;
+    font-weight: bold;
+}
+
+.high-text {
+    color: var(--green-dark);
+}
+
+.low-text {
+    color: #64748b;
+}
+
+
+/* 
+   11. Explanation Section
+ */
+
+.explanation {
+    padding: 13px;
+    background-color: #eff6ff;
+    border-left: 4px solid var(--blue);
+    border-radius: 6px;
+    margin-top: 14px;
+}
+
+
+/* 
+   12. Truth Table
+ */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 14px;
+}
+
+th,
+td {
+    border: 1px solid var(--border);
+    padding: 11px;
+    text-align: center;
+}
+
+th {
+    background-color: var(--blue-dark);
+    color: var(--white);
+}
+
+tbody tr:nth-child(even) {
+    background-color: var(--paper);
+}
+
+tr.active-row {
+    background-color: #bfdbfe !important;
+    font-weight: bold;
+    outline: 2px solid var(--blue);
+}
+
+
+/* Table Responsive Wrapper */
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+
+/* 
+   13. Status Message
+ */
+
+.status {
+    font-weight: bold;
+    color: var(--green-dark);
+    margin-top: 12px;
+    min-height: 24px;
+}
+
+
+/* 
+   14. Footer
+ */
+
+footer {
+    background-color: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+
+/* 
+   15. Responsive Design
+ */
+
+@media (max-width: 600px) {
+
+    nav a {
+        display: inline-block;
+        margin: 5px 8px;
+    }
+
+    .card {
+        padding: 17px;
+    }
+
+    .input-area,
+    .outputs {
+        gap: 10px;
+    }
+
+    .input-box,
+    .output-box {
+        min-width: 115px;
+    }
+
+}
